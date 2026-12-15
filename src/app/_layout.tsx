@@ -1,11 +1,11 @@
 import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
 import { DarkTheme, DefaultTheme, Slot, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Text, useColorScheme } from 'react-native';
 import { PaperProvider } from 'react-native-paper';
 import migrations from '../../drizzle/migrations';
-import { db } from '@/db/client';
+import { db, enableForeignKeys } from '@/db/client';
 import "../global.css"
 
 
@@ -16,17 +16,26 @@ export default function TabLayout() {
   // Drizzle 1.0 RC : le type demande encore "journal", mais drizzle-kit ne le génère plus.
   const { success, error } = useMigrations(db, migrations as unknown as Parameters<typeof useMigrations>[1]);
 
+  const [ready, setReady] = useState(false);
+
   useEffect(() => {
-    if (success || error) {
+    if (success) {
+      enableForeignKeys();
+      setReady(true);
+    }
+  }, [success]);
+
+  useEffect(() => {
+    if (ready || error) {
       SplashScreen.hideAsync();
     }
-  }, [success, error]);
+  }, [ready, error]);
 
   if (error) {
     return <Text>Erreur de migration : {error.message}</Text>;
   }
 
-  if (!success) {
+  if (!ready) {
     return null;
   }
 
