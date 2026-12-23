@@ -7,6 +7,7 @@ import { PaperProvider } from 'react-native-paper';
 import migrations from '../../drizzle/migrations';
 import { db, enableForeignKeys } from '@/db/client';
 import "../global.css"
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 
 SplashScreen.preventAutoHideAsync();
@@ -42,9 +43,11 @@ export default function TabLayout() {
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <PaperProvider>
+      <SafeAreaView style={{ flex: 1}} >
       <Slot/>
-      </PaperProvider>
 
+      </SafeAreaView>
+      </PaperProvider>
     </ThemeProvider>
   );
 }
