@@ -43,7 +43,7 @@ export default function TabLayout() {
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <PaperProvider>
-      <SafeAreaView style={{ flex: 1}} >
+      <SafeAreaView style={{ flex: 1}} className='mx-auto w-[95%]' >
       <Slot/>
 
       </SafeAreaView>
